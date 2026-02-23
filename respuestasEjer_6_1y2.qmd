@@ -1,0 +1,50 @@
+---
+title: "Ejercicios 1 y 2"
+author: "Jeison Bogota"
+date: "2026-02-17"
+format:
+  html:
+    theme: cosmo
+    toc: true
+  pdf:
+    toc: true
+    number-sections: false
+    colorlinks: true
+---
+
+# RESPUESTAS A EJERCICIOS 1 Y 2 CAP 6
+
+## Sobre el Ejercicio 1: 
+En términos de topología espacial y seguridad del código, ¿cuál es la ventaja de guardar las coordenadas individuales (X, Y) como Tuplas inmutables, pero guardar la ruta completa como una Lista mutable? ¿Qué pasaría si intentas modificar directamente la latitud del punto_1 usando punto_1[0] = 12.0000 en Python o Julia?
+
+Haciendo el ejercicio en codigo, se obtiene el siguiente mensaje en python:
+TypeError: 'tuple' object does not support item assignment
+
+Quiere decir que es inmutable y la unica forma de hacer este cambio seria definir una nueva tupla con este dato o una lista para no dañar los datos de la tupla.
+
+## Sobre el Ejercicio 2: 
+En R, existe un debate constante entre usar c() o list(). Si estuvieras programando en R y necesitaras almacenar la lista de "ecosistemas" dentro de las propiedades del parque, ¿qué comando usarías para agrupar esos textos específicos y por qué?
+
+```{r}
+vector1 <- c(1,2,3,4,"es c()")
+vector2 <- list(1,2,3,"es list")
+print(vector1)
+print(vector2)
+  
+vector3 <- c(vector1, 5)
+
+print(vector3)
+
+vector4 <- c(vector2,5)
+
+print(vector4)
+```
+
+Segun los resultados, cualquiera sirve. Sin embargo, preferiria utilizar la notacion c(). Puesto que al parecer y segun lo explicado en clase, no está todo empaquetado elemento por elemento.
+
+## Pregunta General (Slicing):
+Explica brevemente la diferencia crítica en el comportamiento de extracción de rangos (slicing) si ejecutas ruta[1:3] en Python comparado con ejecutar el mismo código en R o Julia. ¿Cuántos elementos te devuelve cada uno y por qué?
+
+En python se obtiene el segundo elemento de indice [1] y solo hasta el tercer elemento de indice [2]. Lo anterior pasa porque Python por lo menos en estas operaciones de slicing no es incluyente del ultimo numero descrito en el rango.
+
+Para Julia y R se obtiene el primer indice y el tercer elemento. En este caso, se tienen en cuenta el ultimo numero en el rango y los indices coinciden con el numero del elento , pues empieza en [1].
